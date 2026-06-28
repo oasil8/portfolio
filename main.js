@@ -30,7 +30,7 @@ function type() {
 
   setTimeout(type, delay);
 }
-type();
+if (typedEl) type();
 
 /* ============================================================
    2. SCROLL NAV (배경 blur 처리)
@@ -47,20 +47,22 @@ window.addEventListener('scroll', () => {
 const hamburger = document.getElementById('hamburger');
 const navLinks  = document.getElementById('navLinks');
 
-hamburger.addEventListener('click', () => {
-  const isOpen = hamburger.classList.toggle('open');
-  navLinks.classList.toggle('open', isOpen);
-  hamburger.setAttribute('aria-label', isOpen ? '메뉴 닫기' : '메뉴 열기');
-});
-
-// 링크 클릭 시 메뉴 닫기
-navLinks.querySelectorAll('.nav__link').forEach(link => {
-  link.addEventListener('click', () => {
-    hamburger.classList.remove('open');
-    navLinks.classList.remove('open');
-    hamburger.setAttribute('aria-label', '메뉴 열기');
+if (hamburger && navLinks) {
+  hamburger.addEventListener('click', () => {
+    const isOpen = hamburger.classList.toggle('open');
+    navLinks.classList.toggle('open', isOpen);
+    hamburger.setAttribute('aria-label', isOpen ? '메뉴 닫기' : '메뉴 열기');
   });
-});
+
+  // 링크 클릭 시 메뉴 닫기
+  navLinks.querySelectorAll('.nav__link').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      navLinks.classList.remove('open');
+      hamburger.setAttribute('aria-label', '메뉴 열기');
+    });
+  });
+}
 
 /* ============================================================
    4. CONTACT FORM VALIDATION
@@ -75,7 +77,7 @@ const msgError    = document.getElementById('messageError');
 const formSuccess = document.getElementById('formSuccess');
 
 function validateEmail(val) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val);
 }
 
 function clearErrors() {
