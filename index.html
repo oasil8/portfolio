@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Name · Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="#hero" class="nav__logo">YN.</a>
+      <button class="nav__hamburger" id="hamburger" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="#about" class="nav__link">About</a></li>
+        <li><a href="#projects" class="nav__link">Projects</a></li>
+        <li><a href="#contact" class="nav__link">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero__content">
+      <p class="hero__greeting">Hello, I'm</p>
+      <h1 class="hero__name">Your Name</h1>
+      <p class="hero__role">
+        <span class="hero__typed" id="typedText"></span>
+        <span class="hero__cursor">|</span>
+      </p>
+      <a href="#projects" class="btn btn--primary">View My Work</a>
+    </div>
+  </section>
+
+  <!-- ABOUT (앵커 타겟) -->
+  <div id="about"></div>
+
+  <!-- PROJECTS -->
+  <section class="projects" id="projects">
+    <div class="container">
+      <h2 class="section__title">Projects</h2>
+      <div class="projects__grid">
+
+        <article class="card">
+          <div class="card__bar"></div>
+          <div class="card__body">
+            <h3 class="card__title">Project One</h3>
+            <p class="card__desc">웹 애플리케이션 설명이 여기에 들어갑니다. 문제를 어떻게 해결했는지 한두 문장으로 적으세요.</p>
+            <ul class="card__tags">
+              <li>React</li><li>Node.js</li><li>MongoDB</li>
+            </ul>
+            <a href="#" class="btn btn--outline">GitHub →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__bar"></div>
+          <div class="card__body">
+            <h3 class="card__title">Project Two</h3>
+            <p class="card__desc">두 번째 프로젝트 설명입니다. 사용한 기술과 성과를 간략히 서술하세요.</p>
+            <ul class="card__tags">
+              <li>Python</li><li>FastAPI</li><li>PostgreSQL</li>
+            </ul>
+            <a href="#" class="btn btn--outline">GitHub →</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__bar"></div>
+          <div class="card__body">
+            <h3 class="card__title">Project Three</h3>
+            <p class="card__desc">세 번째 프로젝트 설명입니다. 핵심 기능과 배운 점을 포함해 작성하세요.</p>
+            <ul class="card__tags">
+              <li>TypeScript</li><li>Next.js</li><li>Tailwind</li>
+            </ul>
+            <a href="#" class="btn btn--outline">GitHub →</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2 class="section__title">Contact</h2>
+      <form class="contact__form" id="contactForm" novalidate>
+        <div class="form__group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="홍길동" />
+          <span class="form__error" id="nameError"></span>
+        </div>
+        <div class="form__group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" />
+          <span class="form__error" id="emailError"></span>
+        </div>
+        <div class="form__group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="안녕하세요!"></textarea>
+          <span class="form__error" id="messageError"></span>
+        </div>
+        <button type="submit" class="btn btn--primary">Send Message</button>
+        <p class="form__success" id="formSuccess"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2026 Your Name. Built with HTML, CSS & JS.</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
