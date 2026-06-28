@@ -162,12 +162,15 @@ img { max-width: 100%; display: block; }
   display: flex;
   align-items: center;
   justify-content: center;
-  text-align: center;
-  padding: 0 24px;
+  gap: 64px;
+  padding: 0 48px;
   padding-top: var(--nav-h);
-  background: radial-gradient(ellipse at 50% 0%, rgba(124,58,237,0.12) 0%, transparent 65%);
+  background: radial-gradient(ellipse at 60% 50%, rgba(124,58,237,0.1) 0%, transparent 60%);
 }
-.hero__content { max-width: 680px; }
+.hero__content {
+  flex: 1;
+  max-width: 500px;
+}
 
 .hero__greeting {
   font-size: 1rem;
@@ -198,6 +201,45 @@ img { max-width: 100%; display: block; }
 @keyframes blink {
   0%, 100% { opacity: 1; }
   50%       { opacity: 0; }
+}
+
+/* ===== HERO VISUAL — ARC REACTOR ===== */
+.hero__visual {
+  flex: 0 0 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arc-reactor {
+  width: 380px;
+  height: 380px;
+  filter: drop-shadow(0 0 32px rgba(124, 58, 237, 0.55));
+}
+
+.arc-ring-cw {
+  transform-origin: 200px 200px;
+  animation: arc-spin 10s linear infinite;
+}
+.arc-ring-ccw {
+  transform-origin: 200px 200px;
+  animation: arc-spin 16s linear infinite reverse;
+}
+.arc-pulse {
+  transform-origin: 200px 200px;
+  animation: arc-glow-pulse 2.5s ease-in-out infinite;
+}
+
+@keyframes arc-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes arc-glow-pulse {
+  0%, 100% { opacity: 0.45; transform: scale(0.93); }
+  50%       { opacity: 1;    transform: scale(1.12); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arc-ring-cw, .arc-ring-ccw, .arc-pulse { animation: none; }
 }
 
 /* ===== PROJECTS ===== */
@@ -325,6 +367,22 @@ img { max-width: 100%; display: block; }
 /* ===== RESPONSIVE ===== */
 @media (max-width: 900px) {
   .projects__grid { grid-template-columns: repeat(2, 1fr); }
+
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    gap: 40px;
+    padding: 0 24px;
+    padding-top: calc(var(--nav-h) + 24px);
+  }
+  .hero__visual {
+    order: -1;
+    flex: none;
+  }
+  .arc-reactor {
+    width: 260px;
+    height: 260px;
+  }
 }
 
 @media (max-width: 600px) {
